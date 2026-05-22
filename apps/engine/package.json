@@ -1,0 +1,37 @@
+{
+  "name": "@mexc-trader/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx watch src/index.ts",
+    "start": "node --enable-source-maps dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@fastify/websocket": "11.0.1",
+    "@mexc-trader/db": "workspace:*",
+    "@mexc-trader/shared": "workspace:*",
+    "decimal.js": "10.4.3",
+    "drizzle-orm": "0.36.4",
+    "fastify": "5.1.0",
+    "ipaddr.js": "2.2.0",
+    "pino": "9.5.0",
+    "pino-pretty": "13.0.0",
+    "postgres": "3.4.5",
+    "undici": "6.21.0",
+    "ws": "8.18.0",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "22.9.0",
+    "@types/ws": "8.5.13",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3",
+    "vitest": "2.1.4"
+  }
+}

@@ -1,0 +1,24 @@
+[Unit]
+Description=MEXC Trading Discipline Engine
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mexc
+Group=mexc
+WorkingDirectory=/srv/mexc-trader/apps/engine
+EnvironmentFile=/etc/mexc-trader.env
+ExecStart=/usr/bin/node --enable-source-maps dist/index.js
+Restart=on-failure
+RestartSec=2
+KillSignal=SIGTERM
+TimeoutStopSec=20
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/log/mexc-trader
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,22 @@
+{
+  "name": "mexc-trader",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "build": "pnpm -r --filter=./packages/* run build && pnpm -r --filter=./apps/* run build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test",
+    "dev:engine": "pnpm --filter @mexc-trader/engine dev",
+    "dev:dashboard": "pnpm --filter @mexc-trader/dashboard dev",
+    "db:generate": "pnpm --filter @mexc-trader/db generate",
+    "db:migrate": "pnpm --filter @mexc-trader/db migrate"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3"
+  }
+}
